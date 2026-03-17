@@ -1,0 +1,3 @@
+[submodule "external/sample-agents"]
+	path = external/sample-agents
+	url = https://github.com/bitgn/sample-agents.git
