@@ -90,6 +90,57 @@ git commit -m "Update submodule pointer after upstream sync"
 3) Если merge прошел - твои коммиты сохраняются + приходят изменения автора.
 4) В корневом репо фиксируешь новый указатель сабмодуля (`git add external/sample-agents && git commit ...`).
 
+## Сценарий 1: сделал свои правки и сохранил их в свой fork
+
+```bash
+# 1) работаешь в сабмодуле
+cd external/sample-agents
+
+# 2) делаешь изменения в коде
+git add .
+git commit -m "My custom changes"
+git push origin main
+
+# 3) возвращаешься в корень и фиксируешь новый указатель сабмодуля
+cd ../..
+git add external/sample-agents
+git commit -m "Update submodule pointer to my custom commit"
+```
+
+Итог: твои правки сохранены в твоем fork + в текущем репо зафиксирована ссылка на нужный commit сабмодуля.
+
+## Сценарий 2: позже подтянул обновления автора и не потерял свои правки
+
+```bash
+# 1) входишь в сабмодуль
+cd external/sample-agents
+git checkout main
+
+# 2) подтягиваешь апстрим автора
+git fetch upstream
+git merge upstream/main
+
+# 3) отправляешь объединенный результат в свой fork
+git push origin main
+
+# 4) в корневом репо обновляешь указатель сабмодуля
+cd ../..
+git add external/sample-agents
+git commit -m "Update submodule pointer after upstream merge"
+```
+
+Если есть конфликт на шаге `merge`, Git остановится. Решаешь конфликтные файлы вручную, потом:
+
+```bash
+cd external/sample-agents
+git add .
+git commit
+git push origin main
+cd ../..
+git add external/sample-agents
+git commit -m "Update submodule pointer after resolving conflicts"
+```
+
 ## Удалятся ли мои наработки при обновлении?
 
 Коротко: **нет**, если ты коммитишь их в свой fork и обновляешься через `merge`.
